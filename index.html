@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sosiologi Pro - Kelas X</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary: #10b981;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--bg); color: var(--text-main); line-height: 1.6; padding-bottom: 90px; }
+        header { background: linear-gradient(135deg, var(--primary), #1d4ed8); color: white; padding: 2.5rem 1.5rem 3.5rem; border-radius: 0 0 30px 30px; box-shadow: 0 4px 15px rgba(37,99,235,0.2); }
+        header h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 5px; }
+        .container { max-width: 800px; margin: -40px auto 0; padding: 0 15px; }
+        .card { background: var(--card); border-radius: 20px; padding: 1.8rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); margin-bottom: 1.5rem; display: none; animation: fadeIn 0.4s ease-out; }
+        .card.active { display: block; }
+        h2 { color: var(--primary); font-size: 1.4rem; border-bottom: 2px dashed var(--border); padding-bottom: 10px; margin-bottom: 15px; }
+        h3 { color: var(--primary-light); margin: 20px 0 10px; font-size: 1.2rem; }
+        p { margin-bottom: 15px; text-align: justify; }
+        .mind-map { background: #eff6ff; padding: 20px; border-radius: 15px; border-left: 5px solid var(--primary); margin-bottom: 20px; }
+        .mm-node { font-weight: bold; color: var(--primary); margin-top: 10px; font-size: 1.1rem; }
+        .mm-desc { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 15px; padding-left: 15px; border-left: 2px solid var(--primary-light); }
+        .callout { background-color: #f0fdf4; border-left: 5px solid var(--secondary); padding: 15px; border-radius: 0 10px 10px 0; margin: 20px 0; font-size: 0.95rem; }
+        .case-box { background: #fffbeb; padding: 15px; border-radius: 12px; border: 1px solid #fde68a; margin-bottom: 15px; }
+        .case-q { font-weight: bold; color: #b45309; margin-bottom: 8px; }
+        .case-a { font-size: 0.95rem; color: #78350f; background: #fef3c7; padding: 10px; border-radius: 8px; }
+        .quiz-container { display: flex; flex-direction: column; gap: 15px; }
+        .q-block { background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid var(--border); }
+        .q-text { font-weight: 600; margin-bottom: 12px; }
+        .q-lvl { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; color: white; margin-bottom: 10px; }
+        .lvl-Mudah { background: var(--secondary); } .lvl-Sedang { background: #f59e0b; } .lvl-Sulit { background: #ef4444; }
+        .opt-label { display: block; background: white; padding: 12px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 8px; cursor: pointer; transition: all 0.2s; }
+        .opt-label:hover { background: #eff6ff; border-color: var(--primary-light); }
+        .btn { background: var(--primary); color: white; border: none; padding: 15px; border-radius: 12px; font-weight: bold; font-size: 1.1rem; width: 100%; cursor: pointer; transition: 0.3s; margin-top: 20px; }
+        .btn:hover { background: #1d4ed8; }
+        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 12px 0 15px; box-shadow: 0 -5px 20px rgba(0,0,0,0.05); z-index: 100; border-radius: 20px 20px 0 0; }
+        .nav-item { background: none; border: none; color: var(--text-muted); font-size: 0.8rem; font-weight: bold; display: flex; flex-direction: column; align-items: center; cursor: pointer; width: 25%; }
+        .nav-item.active { color: var(--primary); }
+        .nav-icon { font-size: 1.5rem; margin-bottom: 5px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sosiologi Pro - Kelas X</h1>
+        <p>Eksplorasi Mendalam: Paradigma Ganda & Dinamika Masyarakat</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- TAB 1: PETA KONSEP -->
+        <div id="tab-peta" class="card active">
+            <h2>🗺️ Gambaran Besar (Peta Konsep)</h2>
+            <p>Untuk memahami masyarakat yang dinamis, kita harus mengerti bagaimana aturan dibentuk, dipelajari, hingga dilanggar. Paradigma adalah kacamata untuk melihat seluruh proses ini.</p>
+            
+            <div class="mind-map">
+                <div class="mm-node">1. Pembentukan Nilai & Norma</div>
+                <div class="mm-desc">Masyarakat membuat aturan (norma) dan menentukan apa yang dianggap baik (nilai) untuk menciptakan keteraturan sosial.</div>
+                
+                <div class="mm-node">2. Proses Sosialisasi & Interaksi</div>
+                <div class="mm-desc">Individu belajar aturan ini dari keluarga, sekolah, dan media massa agar bisa diterima dalam kelompoknya.</div>
+                
+                <div class="mm-node">3. Penyimpangan & Pengendalian</div>
+                <div class="mm-desc">Ketika sosialisasi gagal, muncul perilaku menyimpang. Masyarakat lalu merespons dengan pengendalian sosial (teguran hingga hukuman).</div>
+                
+                <div class="mm-node" style="color:#b45309;">🔍 Kacamata Analisis: Paradigma Sosiologi</div>
+                <div class="mm-desc" style="border-color:#b45309; color:#78350f;">Kita menggunakan 3 Paradigma Utama (Fakta Sosial, Definisi Sosial, Perilaku Sosial) untuk membedah *mengapa* ketiga proses di atas bisa terjadi dengan cara yang berbeda-beda pada setiap orang[cite: 4].</div>
+            </div>
+        </div>
+
+        <!-- TAB 2: MATERI MENDALAM -->
+        <div id="tab-materi" class="card">
+            <h2>📖 Pendalaman Materi Paradigma</h2>
+            <p>Pernahkah Anda berdebat dengan teman tentang suatu kejadian, dan kalian berdua memiliki pendapat yang sama sekali berbeda padahal melihat kejadian yang sama? Itulah kekuatan sebuah paradigma[cite: 3]. Secara sederhana, paradigma adalah sudut pandang, kerangka berpikir, atau cara pandang seseorang dalam melihat suatu fenomena[cite: 3]. Paradigma berfungsi menentukan apa yang harus diteliti, pertanyaan apa yang diajukan, dan bagaimana cara menelitinya[cite: 3].</p>
+            
+            <p><strong>Pentingnya Memahami Paradigma:</strong><br>
+            Dalam pergaulan di sekolah, konflik sering terjadi karena kita memaksakan "kacamata" kita. Memahami paradigma berarti menyadari bahwa teman kita mungkin bertindak berdasarkan alasan pribadi (Definisi Sosial) atau karena tekanan lingkungan (Fakta Sosial). Sosiologi butuh banyak kacamata karena masyarakat itu sangat kompleks; tidak ada satu lensa tunggal yang bisa menangkap seluruh realitasnya dengan sempurna[cite: 3].</p>
+
+            <h3>3 Kacamata Utama Sosiologi[cite: 4]</h3>
+            
+            <div class="callout">
+                <strong>1. Paradigma Fakta Sosial (Tokoh: Emile Durkheim)</strong><br>
+                Fokus utama: Masyarakat adalah realitas yang berdiri sendiri di luar kendali individu[cite: 1].<br>
+                <strong>Karakteristik:</strong> Eksternal (ada sebelum individu lahir), Memaksa/Coercive (ada sanksi jika dilanggar), dan General/Tersebar Luas[cite: 1].<br>
+                <em>Contoh di Sekolah:</em> Aturan memakai seragam[cite: 1]. Anda tidak membuat aturannya, tetapi Anda dipaksa mematuhinya. Jika melanggar, ada hukuman (sanksi).
+            </div>
+
+            <div class="callout">
+                <strong>2. Paradigma Definisi Sosial (Tokoh: Max Weber)</strong><br>
+                Fokus utama: Makna tindakan sosial berdasarkan pemahaman subjektif individu[cite: 4].<br>
+                <em>Contoh di Sekolah:</em> Dua siswa ikut ekskul Pramuka. Siswa A ikut karena benar-benar ingin belajar tali-temali (makna internal), sedangkan Siswa B ikut sekadar untuk dekat dengan gebetannya. Tindakannya sama, tapi maknanya berbeda.
+            </div>
+
+            <div class="callout">
+                <strong>3. Paradigma Perilaku Sosial (Tokoh: B.F. Skinner)</strong><br>
+                Fokus utama: Hubungan antara perilaku manusia dan lingkungan sosialnya[cite: 4], terutama terkait <em>Reward</em> (hadiah) dan <em>Punishment</em> (hukuman).<br>
+                <em>Contoh di Sekolah:</em> Seorang siswa yang biasanya malas tiba-tiba menjadi sangat rajin membersihkan kelas karena guru menjanjikan tambahan nilai 10 poin (reward dari lingkungan).
+            </div>
+        </div>
+
+        <!-- TAB 3: 10 STUDI KASUS -->
+        <div id="tab-kasus" class="card">
+            <h2>🕵️ 10 Studi Kasus Sosiologi</h2>
+            <p>Pelajari 10 kasus di bawah ini untuk melihat bagaimana kacamata sosiologi membedah masalah sehari-hari di sekolah dan masyarakat.</p>
+            
+            <div class="case-box"><div class="case-q">1. Tradisi Menunduk pada Senior</div>
+                <p>Di sekolah, siswa kelas X diwajibkan menyapa dan menunduk pada senior. Jika menolak, ia akan dikucilkan.</p>
+                <div class="case-a"><strong>Analisis (Fakta Sosial):</strong> Aturan ini bersifat eksternal dan <em>coercive</em> (memaksa). Siswa kelas X tidak punya pilihan selain patuh demi menghindari sanksi sosial (dikucilkan)[cite: 1].</div>
+            </div>
+
+            <div class="case-box"><div class="case-q">2. Beda Niat Ikut Tawuran</div>
+                <p>Dua siswa ditangkap karena tawuran. Siswa pertama ikut karena ingin balas dendam, siswa kedua ikut karena takut dibilang pengecut oleh teman se-gengnya.</p>
+                <div class="case-a"><strong>Analisis (Definisi Sosial):</strong> Tindakannya sama (tawuran), namun motif dan pemaknaan internal tiap individu terhadap situasi tersebut sangat berbeda[cite: 4].</div>
+            </div>
+
+            <div class="case-box"><div class="case-q">3. Rajin Demi Sepatu Baru</div>
+                <p>Sinta rela bangun jam 4 pagi untuk belajar karena ibunya berjanji membelikan sepatu baru jika ia juara kelas.</p>
+                <div class="case-a"><strong>Analisis (Perilaku Sosial):</strong> Perilaku Sinta berubah drastis karena adanya rangsangan dari lingkungan berupa <em>reward</em> (sepatu baru)[cite: 4].</div>
+            </div>
+
+            <div class="case-box"><div class="case-q">4. Budaya Menyontek Massal</div>
+                <p>Satu kelas sepakat menyontek saat ujian akhir. Seorang siswa jujur akhirnya terpaksa ikut menyontek karena diancam akan dimusuhi satu kelas.</p>
+                <div class="case-a"><strong>Analisis (Fakta Sosial):</strong> Tekanan kelompok berubah menjadi struktur sosial yang memaksa (coercive) individu yang jujur untuk tunduk pada norma yang menyimpang[cite: 1].</div>
+            </div>
+
+            <div class="case-box"><div class="case-q">5. Alasan Budi Selalu Telat</div>
+                <p>Budi selalu terlambat datang ke sekolah. Guru BK mencoba mencari tahu masalah keluarga atau kendala transportasi yang dialami Budi.</p>
+                <div class="case-a"><strong>Analisis (Definisi Sosial):</strong> Guru BK menggunakan kacamata definisi sosial untuk menggali "makna" dan motif subjektif Budi di balik kebiasaannya datang terlambat[cite: 4].</div>
+            </div>
+
+            <div class="case-box"><div class="case-q">6. Takut Disita Guru</div>
+                <p>Anak-anak berhenti bermain HP di kelas saat guru Matematika killer masuk, karena guru tersebut sering menyita HP siswa.</p>
+                <div class="case-a"><strong>Analisis (Perilaku Sosial):</strong> Siswa mengubah perilakunya seketika untuk menghindari <em>punishment</em> (hukuman penyitaan HP) dari lingkungan eksternal[cite: 4].</div>
+            </div>
+
+            <div class="case-box"><div class="case-q">7. Memakai Helm Karena Polisi</div>
+                <p>Andi biasanya tidak memakai helm. Namun saat melihat ada razia polisi di depan, ia langsung memakai helmnya.</p>
+                <div class="case-a"><strong>Analisis (Fakta Sosial):</strong> Hukum lalu lintas adalah fakta sosial yang memaksa[cite: 1]. Andi mematuhinya semata-mata karena ada agen pengendali sosial yang siap memberikan sanksi[cite: 1].</div>
+            </div>
+
+            <div class="case-box"><div class="case-q">8. Nongkrong di Cafe Estetik</div>
+                <p>Rina rela membeli kopi mahal di cafe estetik bukan karena ia haus atau suka kopi, melainkan agar bisa foto dan terlihat 'gaul' di media sosial.</p>
+                <div class="case-a"><strong>Analisis (Definisi Sosial):</strong> Membeli kopi dimaknai bukan sebagai pemenuhan kebutuhan biologis, melainkan untuk memperoleh status sosial tertentu (makna subjektif)[cite: 4].</div>
+            </div>
+
+            <div class="case-box"><div class="case-q">9. Perubahan Sikap karena Teman</div>
+                <p>Sejak bergaul dengan kelompok anak bandel, Riko yang tadinya alim mulai sering membolos dan berkata kasar.</p>
+                <div class="case-a"><strong>Analisis (Sosialisasi Subkebudayaan Menyimpang):</strong> Lingkungan pergaulan (media sosialisasi) menanamkan nilai-nilai yang berbeda dari keluarga, sehingga mengubah perilaku Riko secara fundamental[cite: 2].</div>
+            </div>
+
+            <div class="case-box"><div class="case-q">10. Diam Saat Upacara</div>
+                <p>Semua siswa SMA otomatis berdiri tegap dan diam saat lagu Indonesia Raya diputar, meskipun tidak ada guru yang mengawasi di dekat mereka.</p>
+                <div class="case-a"><strong>Analisis (Fakta Sosial - General):</strong> Ini membuktikan sifat 'tersebar luas' (general) dari fakta sosial. Nilai nasionalisme sudah tertanam luas dan menjadi struktur perilaku massa[cite: 1].</div>
+            </div>
+        </div>
+
+        <!-- TAB 4: LATIHAN PG (50 SOAL DYNAMIC) -->
+        <div id="tab-pg" class="card">
+            <h2>🎯 Uji Kompetensi (50 Soal)</h2>
+            <p>Jawab 50 pertanyaan komprehensif berikut untuk menguji ketajaman pisau analisis sosiologi Anda.</p>
+            <div id="quiz-area" class="quiz-container"></div>
+            <button class="btn" onclick="hitungSkor()">Cek Skor Akhir Saya!</button>
+            <div id="skor-box" style="margin-top:20px; font-weight:bold; font-size:1.2rem; text-align:center; display:none; padding:20px; border-radius:12px; background:#dcfce7; border: 2px solid #22c55e;"></div>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="pindahTab('tab-peta', this)"><span class="nav-icon">🗺️</span> Peta</button>
+        <button class="nav-item" onclick="pindahTab('tab-materi', this)"><span class="nav-icon">📖</span> Materi</button>
+        <button class="nav-item" onclick="pindahTab('tab-kasus', this)"><span class="nav-icon">🕵️</span> Kasus</button>
+        <button class="nav-item" onclick="pindahTab('tab-pg', this)"><span class="nav-icon">🎯</span> 50 Soal</button>
+    </nav>
+
+    <script>
+        function pindahTab(tabId, element) {
+            document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            element.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 50 Soal (Mudah, Sedang, Sulit) based on context
+        const bankSoal = [
+            // MUDAH (1-20)
+            {q: "Sudut pandang, kerangka berpikir, atau cara pandang seseorang dalam melihat suatu fenomena disebut...", c: ["Interaksi Sosial", "Paradigma", "Nilai Sosial", "Norma"], a: 1, lvl: "Mudah"},
+            {q: "Sosiologi merupakan ilmu pengetahuan yang mempelajari hubungan antara...", c: ["Manusia dan alam semesta", "Manusia dan kelompok-kelompok masyarakat", "Pikiran dan tubuh", "Sejarah dan masa depan"], a: 1, lvl: "Mudah"},
+            {q: "Tokoh yang dianggap sebagai bapak sosiologi pertama adalah...", c: ["Max Weber", "Karl Marx", "Emile Durkheim", "Auguste Comte"], a: 3, lvl: "Mudah"},
+            {q: "Paradigma fakta sosial dikemukakan oleh...", c: ["Max Weber", "Emile Durkheim", "Karl Marx", "Auguste Comte"], a: 1, lvl: "Mudah"},
+            {q: "Paradigma yang memfokuskan pada makna tindakan sosial adalah...", c: ["Definisi Sosial", "Fakta Sosial", "Perilaku Sosial", "Konflik Sosial"], a: 0, lvl: "Mudah"},
+            {q: "Segala sesuatu yang dianggap baik dan dicita-citakan oleh masyarakat disebut...", c: ["Norma", "Sanksi", "Nilai", "Hukum"], a: 2, lvl: "Mudah"},
+            {q: "Aturan atau standar yang mengatur apa yang baik dan buruk dalam masyarakat yang disertai sanksi disebut...", c: ["Adat", "Nilai", "Tradisi", "Norma"], a: 3, lvl: "Mudah"},
+            {q: "Fakta sosial bersifat eksternal, artinya...", c: ["Dibuat oleh orang asing", "Ada di luar kendali individu", "Mempengaruhi kelompok luar", "Hanya berlaku di luar rumah"], a: 1, lvl: "Mudah"},
+            {q: "Sosiologi tidak mempersoalkan baik buruknya suatu masalah, melainkan menjelaskannya secara mendalam. Ini berarti sosiologi bersifat...", c: ["Empiris", "Teoretis", "Kumulatif", "Non etis"], a: 3, lvl: "Mudah"},
+            {q: "Media sosialisasi pertama dan paling utama bagi seorang anak adalah...", c: ["Sekolah", "Teman sebaya", "Keluarga", "Media massa"], a: 2, lvl: "Mudah"},
+            {q: "Paradigma Perilaku Sosial sangat erat kaitannya dengan tokoh...", c: ["Emile Durkheim", "Max Weber", "B.F. Skinner", "Karl Marx"], a: 2, lvl: "Mudah"},
+            {q: "Sifat fakta sosial yang memiliki kekuatan menekan agar individu patuh disebut...", c: ["General", "Coercive", "Eksternal", "Internal"], a: 1, lvl: "Mudah"},
+            {q: "Karl Marx mengembangkan teori tentang...", c: ["Fakta sosial", "Solidaritas", "Sosialisme/Marxisme", "Tindakan afektif"], a: 2, lvl: "Mudah"},
+            {q: "Sosiologi harus 'bebas-nilai' (value free). Konsep ini diajukan oleh...", c: ["Max Weber", "Auguste Comte", "Emile Durkheim", "Talcott Parsons"], a: 0, lvl: "Mudah"},
+            {q: "Ciri 'General' pada fakta sosial bermakna...", c: ["Dibuat oleh jenderal", "Hanya berlaku untuk militer", "Dianut oleh sebagian besar anggota masyarakat", "Hanya sementara"], a: 2, lvl: "Mudah"},
+            {q: "Fungsi paradigma adalah untuk menentukan, kecuali...", c: ["Apa yang harus diteliti", "Bagaimana cara menelitinya", "Pertanyaan apa yang harus diajukan", "Siapa tokoh yang harus dihormati"], a: 3, lvl: "Mudah"},
+            {q: "Contoh dari fakta sosial yang memaksa (coercive) di sekolah adalah...", c: ["Memakai baju bebas", "Memilih teman sebangku", "Mematuhi hukum lalu lintas dan memakai seragam", "Membawa bekal"], a: 2, lvl: "Mudah"},
+            {q: "Kacamata untuk melihat realitas sosial dari berbagai sudut pandang disebut...", c: ["Teori evolusi", "Paradigma ganda", "Teleskop sosial", "Mikroskop sosial"], a: 1, lvl: "Mudah"},
+            {q: "Objek material sosiologi adalah...", c: ["Benda purbakala", "Uang dan pasar", "Kehidupan sosial dan hubungan antarmanusia", "Psikologi individu"], a: 2, lvl: "Mudah"},
+            {q: "Kemampuan bertahan yang melebihi masa hidup anggotanya adalah salah satu syarat terbentuknya...", c: ["Masyarakat", "Individu", "Konflik", "Paradigma"], a: 0, lvl: "Mudah"},
+
+            // SEDANG (21-40)
+            {q: "Jaringan hubungan antar individu dan kelompok yang menentukan posisi dan peran disebut...", c: ["Institusi sosial", "Struktur sosial", "Mobilitas sosial", "Dinamika sosial"], a: 1, lvl: "Sedang"},
+            {q: "Sistem norma dan aturan yang mengatur kehidupan bermasyarakat untuk stabilitas adalah...", c: ["Struktur sosial", "Institusi sosial", "Perilaku menyimpang", "Akomodasi"], a: 1, lvl: "Sedang"},
+            {q: "Metode sosiologi yang dimulai dari hal-hal berlaku umum untuk menarik kesimpulan khusus adalah metode...", c: ["Induktif", "Deduktif", "Kualitatif", "Komparatif"], a: 1, lvl: "Sedang"},
+            {q: "Penyimpangan sosial yang bersifat sementara dan pelakunya masih dapat diterima masyarakat disebut penyimpangan...", c: ["Sekunder", "Primer", "Mutlak", "Struktural"], a: 1, lvl: "Sedang"},
+            {q: "Max Weber memfokuskan sosiologi pada upaya memahami tindakan sosial. Ini merupakan inti dari paradigma...", c: ["Fakta Sosial", "Definisi Sosial", "Perilaku Sosial", "Sistem Sosial"], a: 1, lvl: "Sedang"},
+            {q: "Seorang siswa belajar keras demi mendapat hadiah dari orang tuanya. Ini dapat dianalisis menggunakan paradigma...", c: ["Definisi Sosial", "Fakta Sosial", "Perilaku Sosial", "Konflik Sosial"], a: 2, lvl: "Sedang"},
+            {q: "Proses sebuah aturan atau norma berubah menjadi pranata sosial yang paten disebut...", c: ["Sosialisasi", "Institusionalisasi", "Internasionalisasi", "Modernisasi"], a: 1, lvl: "Sedang"},
+            {q: "Auguste Comte membagi sosiologi menjadi dua bagian besar, yaitu...", c: ["Makro dan mikro", "Statika sosial dan dinamika sosial", "Agama dan sains", "Primer dan sekunder"], a: 1, lvl: "Sedang"},
+            {q: "Dalam teori Auguste Comte, jenjang di mana segala sesuatu dijelaskan mengacu pada hal adikodrati disebut jenjang...", c: ["Teologi", "Metafisika", "Positif", "Ilmiah"], a: 0, lvl: "Sedang"},
+            {q: "Budi sering telat. Guru BK mencari tahu makna dan alasannya. Kacamata yang dipakai Guru BK adalah...", c: ["Fakta sosial", "Definisi sosial", "Konflik sosial", "Solidaritas organis"], a: 1, lvl: "Sedang"},
+            {q: "Perilaku menyimpang sebagai akibat proses penyerapan nilai yang salah dari geng motor adalah contoh dari...", c: ["Sosialisasi tidak sempurna / subkebudayaan menyimpang", "Fakta sosial", "Paradigma perilaku", "Solidaritas mekanis"], a: 0, lvl: "Sedang"},
+            {q: "Masyarakat dipandang sebagai sistem sosial. Menurut Talcott Parsons, sistem yang menghasilkan kebudayaan kebendaan dan ilmu pengetahuan adalah subsistem...", c: ["Sosial", "Kepribadian", "Biologis", "Kebudayaan"], a: 3, lvl: "Sedang"},
+            {q: "Norma yang mempunyai kekuatan mengikat paling lemah, di mana pelanggarnya hanya dicela sedikit, disebut...", c: ["Cara (Usage)", "Kebiasaan (Folkways)", "Tata Kelakuan (Mores)", "Hukum (Law)"], a: 0, lvl: "Sedang"},
+            {q: "Pengendalian sosial yang bersifat memaksa atau menggunakan kekerasan disebut...", c: ["Persuasif", "Coercive (Represif)", "Preventif", "Toleransi"], a: 1, lvl: "Sedang"},
+            {q: "Pengawasan yang dilakukan masyarakat terhadap anggotanya agar patuh pada aturan disebut...", c: ["Sosialisasi", "Pengendalian sosial", "Interaksi sosial", "Mobilitas sosial"], a: 1, lvl: "Sedang"},
+            {q: "Suatu masyarakat yang mengalami situasi tanpa norma dan tanpa arah menurut Emile Durkheim disebut...", c: ["Cultural Lag", "Anomie", "Integrasi", "Solidaritas"], a: 1, lvl: "Sedang"},
+            {q: "Nilai sosial memiliki ciri-ciri, kecuali...", c: ["Merupakan hasil proses sosialisasi", "Ditentukan sejak lahir (genetik)", "Bersifat relatif antar budaya", "Diinginkan oleh masyarakat"], a: 1, lvl: "Sedang"},
+            {q: "Pendekatan komparatif dalam sosiologi bertujuan untuk...", c: ["Menyamakan semua budaya", "Melihat perbandingan persamaan dan perbedaan fenomena antar masyarakat", "Menghukum penyimpang", "Memaksa aturan"], a: 1, lvl: "Sedang"},
+            {q: "Teman sepermainan (peer group) sangat berpengaruh pada remaja karena...", c: ["Mereka memberikan uang", "Hubungannya bersifat sederajat dan intens", "Mereka membuat hukum resmi", "Mereka lebih tua"], a: 1, lvl: "Sedang"},
+            {q: "Nilai yang bersumber dari unsur kehendak atau kemauan manusia (karsa) disebut nilai...", c: ["Moral", "Kebenaran", "Estetika/Keindahan", "Religius"], a: 0, lvl: "Sedang"},
+
+            // SULIT (41-50)
+            {q: "Situasi di mana teknologi berkembang cepat (fasilitas fisik) tetapi mentalitas warganya tertinggal disebut...", c: ["Cultural Shock", "Anomie", "Cultural Lag", "Alienasi"], a: 2, lvl: "Sulit"},
+            {q: "Menurut Robert K. Merton, koruptor yang melakukan cara ilegal demi mencapai kekayaan (tujuan budaya) tergolong tipe penyimpangan...", c: ["Inovasi", "Ritualisme", "Retreatisme", "Pemberontakan"], a: 0, lvl: "Sulit"},
+            {q: "Teori solidaritas mekanis dan organis dikemukakan oleh...", c: ["Max Weber", "Emile Durkheim", "Karl Marx", "Talcott Parsons"], a: 1, lvl: "Sulit"},
+            {q: "Solidaritas organis umumnya terjadi pada masyarakat...", c: ["Pedesaan yang homogen", "Primitif", "Perkotaan dengan pembagian kerja yang kompleks", "Nomaden"], a: 2, lvl: "Sulit"},
+            {q: "Perbedaan utama Paradigma Fakta Sosial dan Definisi Sosial adalah...", c: ["Fakta sosial fokus pada makro/struktur, Definisi sosial fokus pada mikro/makna individu", "Fakta sosial fokus pada reward, Definisi pada punishment", "Tidak ada perbedaan", "Fakta sosial salah, definisi sosial benar"], a: 0, lvl: "Sulit"},
+            {q: "Paradigma Perilaku Sosial (Skinner) melihat manusia tidak memiliki kebebasan penuh karena...", c: ["Mereka diikat oleh roh nenek moyang", "Tindakan mereka sepenuhnya direkayasa oleh ganjaran (reward) dan hukuman dari lingkungan eksternal", "Mereka tidak punya otak", "Mereka dikendalikan oleh pemerintah pusat saja"], a: 1, lvl: "Sulit"},
+            {q: "Ketika masyarakat kelas atas membuat aturan untuk melindungi kepentingannya dan mengecap penentangnya sebagai penjahat, ini dijelaskan lewat...", c: ["Perspektif Fungsionalis", "Teori Konflik Kelas", "Paradigma Definisi Sosial", "Solidaritas Mekanis"], a: 1, lvl: "Sulit"},
+            {q: "Goffman berpendapat bahwa kepribadian dan kedirian (self) adalah hasil dari...", c: ["Konflik kelas yang terus menerus", "Warisan genetik murni", "Partisipasi sosial dan sosialisasi di lingkungan", "Mimpi saat tidur"], a: 2, lvl: "Sulit"},
+            {q: "Hukum jenjang positif (ilmiah) dalam pemikiran Auguste Comte mengartikan bahwa masyarakat menjelaskan gejala alam melalui...", c: ["Kekuatan gaib", "Kekuatan abstrak", "Deskripsi ilmiah yang rasional dan objektif", "Tradisi lisan"], a: 2, lvl: "Sulit"},
+            {q: "Institusi sosial terbagi menjadi 'basic institution' dan 'unsanctioned institution'. Contoh dari unsanctioned institution adalah...", c: ["Sekolah", "Keluarga", "Kelompok mafia/penjahat", "Negara"], a: 2, lvl: "Sulit"}
+        ];
+
+        // Render 50 Questions
+        const area = document.getElementById('quiz-area');
+        let htmlSoal = '';
+        bankSoal.forEach((item, index) => {
+            htmlSoal += `
+            <div class="q-block">
+                <span class="q-lvl lvl-${item.lvl}">${item.lvl}</span>
+                <p class="q-text">${index + 1}. ${item.q}</p>
+                <div class="opts">
+                    ${item.c.map((opt, i) => `
+                        <label class="opt-label">
+                            <input type="radio" name="soal${index}" value="${i}"> ${opt}
+                        </label>
+                    `).join('')}
+                </div>
+            </div>`;
+        });
+        area.innerHTML = htmlSoal;
+
+        // Hitung Skor
+        function hitungSkor() {
+            let benar = 0;
+            bankSoal.forEach((item, index) => {
+                const terjawab = document.querySelector(`input[name="soal${index}"]:checked`);
+                if (terjawab && parseInt(terjawab.value) === item.a) {
+                    benar++;
+                }
+            });
+            const total = bankSoal.length;
+            const nilai = (benar / total) * 100;
+            
+            const box = document.getElementById('skor-box');
+            box.style.display = 'block';
+            
+            let pesan = "";
+            if (nilai >= 85) pesan = "🥇 Master Sosiologi! Anda sudah sangat siap menghadapi tantangan masyarakat dinamis.";
+            else if (nilai >= 60) pesan = "👍 Bagus! Coba baca kembali beberapa definisi khusus untuk menyempurnakannya.";
+            else pesan = "📚 Jangan menyerah! Kembali ke tab Materi dan Kasus untuk memperkuat pemahaman Anda.";
+
+            box.innerHTML = `Jawaban Benar: ${benar} dari ${total} <br> Skor Akhir: ${nilai.toFixed(1)} / 100 <br><br> ${pesan}`;
+            window.scrollTo({ top: box.offsetTop - 100, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
